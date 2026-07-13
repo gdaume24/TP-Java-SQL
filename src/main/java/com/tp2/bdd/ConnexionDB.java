@@ -8,9 +8,9 @@ public class ConnexionDB {
 
     public static Connection connection = null;
     static {
-    	String URL = "jdbc:sqlserver://localhost:1433;databaseName=BibliothequeDB;encrypt=true;trustServerCertificate=true";
-    	String USERNAME = "SA";
-    	String PASSWORD = "CHANGE_ME";
+    	String URL = System.getenv().getOrDefault("DB_URL", "jdbc:sqlserver://localhost:1433;databaseName=BibliothequeDB;encrypt=true;trustServerCertificate=true");
+    	String USERNAME = System.getenv().getOrDefault("DB_USERNAME", "SA");
+    	String PASSWORD = System.getenv().getOrDefault("DB_PASSWORD", "");
     	try {
 			connection = DriverManager.getConnection(URL, USERNAME, PASSWORD);
 		}
